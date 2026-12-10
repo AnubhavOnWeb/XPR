@@ -8,18 +8,31 @@ android {
 
     defaultConfig {
         applicationId "com.xper.app"
-        minSdk 24
-        targetSdk 34
+        minSdk 16
+        targetSdk 28
         versionCode 1
         versionName "1.0"
+    }
+
+    signingConfigs {
+        debug {
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+        release {
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.release
         }
         debug {
             minifyEnabled false
+            signingConfig signingConfigs.debug
         }
     }
 
@@ -30,6 +43,6 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'androidx.webkit:webkit:1.9.0'
+    implementation 'androidx.appcompat:appcompat:1.4.2'
+    implementation 'androidx.webkit:webkit:1.4.0'
 }
