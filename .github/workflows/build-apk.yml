@@ -23,12 +23,12 @@ jobs:
         with:
           gradle-version: "8.4"
 
-      - name: Accept Android SDK licenses & build APK
+      - name: Build Debug APK
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
           ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
-          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null || true
+          yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
           gradle assembleDebug --no-daemon
 
       - name: Upload xPER APK
